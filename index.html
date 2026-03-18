@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ml" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>മർകസ് - ഉസ്താദ് മീറ്റിംഗ് രജിസ്ട്രേഷൻ</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Malayalam:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-green: #0d3b2e;
+    --mid-green: #1a5c45;
+    --light-green: #2a7d5f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --cream: #faf6ee;
+    --text-dark: #1a1208;
+    --text-mid: #3d2e10;
+    --text-light: #7a6a45;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    background: var(--deep-green);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative top ornament */
+  .ornament {
+    text-align: center;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--gold);
+  }
+
+  .ornament-line span {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .ornament-line::before,
+  .ornament-line::after {
+    content: '';
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .arabic-title {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+    line-height: 1.4;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 12px rgba(201,168,76,0.3);
+    direction: rtl;
+  }
+
+  .main-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .sub-title {
+    font-size: 0.85rem;
+    color: rgba(245,233,200,0.6);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--cream);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      0 25px 60px rgba(0,0,0,0.4),
+      0 0 0 1px rgba(201,168,76,0.2),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .card-top-border {
+    height: 4px;
+    background: linear-gradient(90deg, var(--deep-green), var(--gold), var(--light-green), var(--gold), var(--deep-green));
+  }
+
+  .card-body {
+    padding: 36px 32px 32px;
+  }
+
+  /* Form */
+  .form-group {
+    margin-bottom: 22px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .form-group:nth-child(1) { animation-delay: 0.3s; }
+  .form-group:nth-child(2) { animation-delay: 0.4s; }
+  .form-group:nth-child(3) { animation-delay: 0.5s; }
+  .form-group:nth-child(4) { animation-delay: 0.6s; }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .label-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    direction: rtl;
+  }
+
+  .label-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    background: var(--white);
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(122,106,69,0.45);
+    font-size: 0.88rem;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.15), 0 2px 8px rgba(0,0,0,0.06);
+    background: #fffef9;
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+  }
+
+  textarea {
+    resize: none;
+    height: 90px;
+    line-height: 1.6;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0;
+    opacity: 0.5;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.6), transparent);
+  }
+
+  .divider-star {
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--deep-green) 0%, var(--mid-green) 50%, var(--deep-green) 100%);
+    background-size: 200% 100%;
+    color: var(--gold-light);
+    border: 1.5px solid rgba(201,168,76,0.4);
+    border-radius: 10px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 6px;
+    animation: fadeUp 0.6s ease 0.7s both;
+  }
+
+  .btn-submit:hover {
+    background-position: right center;
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2), 0 0 0 1px rgba(201,168,76,0.3);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .btn-submit .btn-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    display: block;
+    direction: rtl;
+  }
+
+  /* Success message */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 28px 20px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--mid-green), var(--light-green));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.8rem;
+    box-shadow: 0 8px 24px rgba(26,92,69,0.3);
+  }
+
+  .success-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .success-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    direction: rtl;
+    margin-bottom: 8px;
+  }
+
+  .success-sub {
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  /* Admin Panel */
+  .admin-toggle {
+    text-align: center;
+    margin-top: 14px;
+    animation: fadeUp 0.6s ease 1s both;
+  }
+
+  .admin-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(245,233,200,0.45);
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.75rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .admin-btn:hover {
+    border-color: rgba(201,168,76,0.6);
+    color: var(--gold-light);
+  }
+
+  .admin-panel {
+    display: none;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 14px;
+    margin-top: 16px;
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .admin-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .admin-count {
+    background: var(--gold);
+    color: var(--deep-green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .admin-clear {
+    background: transparent;
+    border: 1px solid rgba(255,100,100,0.3);
+    color: rgba(255,150,150,0.6);
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .admin-clear:hover { border-color: rgba(255,100,100,0.6); color: #ff9999; }
+
+  .admin-list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px 0;
+  }
+
+  .admin-list::-webkit-scrollbar { width: 4px; }
+  .admin-list::-webkit-scrollbar-track { background: transparent; }
+  .admin-list::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+  .admin-item {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    transition: background 0.15s;
+  }
+
+  .admin-item:last-child { border-bottom: none; }
+  .admin-item:hover { background: rgba(201,168,76,0.05); }
+
+  .admin-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 3px;
+  }
+
+  .admin-item-details {
+    font-size: 0.75rem;
+    color: rgba(245,233,200,0.5);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .admin-item-topic {
+    font-size: 0.78rem;
+    color: rgba(201,168,76,0.6);
+    margin-top: 3px;
+  }
+
+  .admin-empty {
+    text-align: center;
+    padding: 24px;
+    color: rgba(245,233,200,0.3);
+    font-size: 0.82rem;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeUp 0.6s ease 0.9s both;
+  }
+
+  .footer-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: rgba(245,233,200,0.5);
+    direction: rtl;
+    letter-spacing: 2px;
+  }
+
+  /* Required asterisk */
+  .req { color: var(--gold); margin-left: 2px; }
+
+  /* Phone input */
+  .phone-wrapper {
+    display: flex;
+    gap: 8px;
+  }
+
+  .phone-prefix {
+    width: 72px;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-mid);
+    background: var(--gold-pale) !important;
+  }
+
+  @media (max-width: 480px) {
+    .card-body { padding: 28px 20px 24px; }
+    .arabic-title { font-size: 1.6rem; }
+    .main-title { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <div class="ornament">
+    <div class="ornament-line">
+      <span>﷽</span>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="arabic-title">تسجيل اجتماع الأساتذة</div>
+    <div class="main-title">ഉസ്താദ് മീറ്റിംഗ് രജിസ്ട്രേഷൻ</div>
+    <div class="sub-title">مركز سقافة السنية — മർകസ് സഖാഫത്തുസ്സുന്നിയ്യ</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top-border"></div>
+    <div class="card-body">
+
+      <form id="registerForm">
+
+        <!-- Name -->
+        <div class="form-group">
+          <label>
+            <span class="label-dot"></span>
+            പേര് <span class="req">*</span>
+            <span class="label-arabic">الاسم</span>
+          </label>
+          <input type="text" id="name" placeholder="ഉസ്താദിന്റെ പൂർണ്ണ നാമം" required />
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label>
+            <span class="label-dot"></span>
+            ഫോൺ നമ്പർ <span class="req">*</span>
+            <span class="label-arabic">رقم الهاتف</span>
+          </label>
+          <div class="phone-wrapper">
+            <input class="phone-prefix" type="text" value="+91" readonly />
+            <input type="tel" id="phone" placeholder="9876543210" maxlength="10" required />
+          </div>
+        </div>
+
+        <!-- Markaz / Department -->
+        <div class="form-group">
+          <label>
+            <span class="label-dot"></span>
+            മർകസ് / വിഭാഗം <span class="req">*</span>
+            <span class="label-arabic">المركز / القسم</span>
+          </label>
+          <select id="markaz" required>
+            <option value="" disabled selected>-- വിഭാഗം തിരഞ്ഞെടുക്കുക --</option>
+            <option>Markaz Saqafath - Kondotty</option>
+            <option>Markaz Knowledge City - Calicut</option>
+            <option>Markaz Engineering College</option>
+            <option>Markaz Arts & Science College</option>
+            <option>Markaz Law College</option>
+            <option>Markaz School of Technology</option>
+            <option>Markaz Management Studies</option>
+            <option>മറ്റ് വിഭാഗം</option>
+          </select>
+        </div>
+
+
+        <button type="submit" class="btn-submit">
+          രജിസ്ട്രേഷൻ സമർപ്പിക്കുക
+          <span class="btn-arabic">تقديم التسجيل</span>
+        </button>
+
+      </form>
+
+      <!-- Success -->
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✓</div>
+        <div class="success-arabic">جزاكم الله خيراً</div>
+        <div class="success-title">രജിസ്ട്രേഷൻ വിജയകരമായി!</div>
+        <div class="success-sub">നിങ്ങളുടെ വിവരങ്ങൾ രേഖപ്പെടുത്തി. ജസാകല്ലാഹ് ഖൈർ 🤲</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-arabic">بارك الله فيكم</div>
+  </div>
+
+  <div class="admin-toggle">
+    <button class="admin-btn" onclick="toggleAdmin()">🔒 രജിസ്ട്രേഷൻ ലിസ്റ്റ് കാണുക</button>
+  </div>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <span class="admin-title">📋 രജിസ്റ്റർ ചെയ്തവർ</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="admin-count" id="adminCount">0</span>
+        <button class="admin-clear" onclick="clearAll()">മായ്ക്കുക</button>
+      </div>
+    </div>
+    <div class="admin-list" id="adminList"></div>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'markaz_registrations';
+
+  function getRegistrations() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  }
+
+  function saveRegistration(data) {
+    const list = getRegistrations();
+    list.push(data);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function renderAdminList() {
+    const list = getRegistrations();
+    const container = document.getElementById('adminList');
+    const countEl = document.getElementById('adminCount');
+    countEl.textContent = list.length;
+
+    if (list.length === 0) {
+      container.innerHTML = '<div class="admin-empty">ഇതുവരെ രജിസ്ട്രേഷൻ ഇല്ല</div>';
+      return;
+    }
+
+    container.innerHTML = list.map((r, i) => `
+      <div class="admin-item">
+        <div class="admin-item-name">${i + 1}. ${r.name}</div>
+        <div class="admin-item-details">
+          <span>📞 +91 ${r.phone}</span>
+          <span>🏫 ${r.markaz}</span>
+          <span>🕐 ${r.time}</span>
+        </div>
+        <div class="admin-item-topic">📝 ${r.topic}</div>
+      </div>
+    `).join('');
+  }
+
+  function toggleAdmin() {
+    const panel = document.getElementById('adminPanel');
+    const isVisible = panel.style.display === 'block';
+    panel.style.display = isVisible ? 'none' : 'block';
+    if (!isVisible) renderAdminList();
+  }
+
+  function clearAll() {
+    if (confirm('എല്ലാ രജിസ്ട്രേഷനുകളും മായ്ക്കണോ?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminList();
+    }
+  }
+
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const markaz = document.getElementById('markaz').value;
+    const topic = document.getElementById('topic').value.trim();
+
+    if (!name || !phone || !markaz || !topic) {
+      alert('എല്ലാ ഫീൽഡുകളും പൂരിപ്പിക്കുക.');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      alert('ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.');
+      return;
+    }
+
+    const now = new Date();
+    const time = now.toLocaleDateString('ml-IN') + ' ' + now.toLocaleTimeString('ml-IN', {hour:'2-digit', minute:'2-digit'});
+
+    saveRegistration({ name, phone, markaz, topic, time });
+
+    document.getElementById('registerForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+
+    // Refresh admin list if open
+    if (document.getElementById('adminPanel').style.display === 'block') {
+      renderAdminList();
+    }
+  });
+
+  document.getElementById('phone').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '');
+  });
+</script>
+
+</body>
+</html>
